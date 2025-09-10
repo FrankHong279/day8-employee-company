@@ -3,6 +3,7 @@ package com.example.demo.service;
 import com.example.demo.entity.Employee;
 import com.example.demo.exception.InvalidAgeAndSalaryException;
 import com.example.demo.exception.InvalidAgeEmployeeException;
+import com.example.demo.exception.InvalidStatusException;
 import com.example.demo.repository.EmployeeRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -48,9 +49,12 @@ public class EmployeeService {
     }
 
     public Employee updateEmployee(int id, Employee updatedEmployee) {
-        Employee employee = employeeRepository.updateEmployee(id, updatedEmployee);
+        Employee employee = employeeRepository.getEmployeeById(id);
         if (employee == null) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Employee not found with id: " + id);
+        }
+        if (!employee.getActive()){
+            throw new InvalidStatusException("Cannot update inactive employee with id: " + id);
         }
         return employee;
     }

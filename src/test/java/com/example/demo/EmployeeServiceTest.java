@@ -3,6 +3,7 @@ package com.example.demo;
 import com.example.demo.entity.Employee;
 import com.example.demo.exception.InvalidAgeAndSalaryException;
 import com.example.demo.exception.InvalidAgeEmployeeException;
+import com.example.demo.exception.InvalidStatusException;
 import com.example.demo.repository.EmployeeRepository;
 import com.example.demo.service.EmployeeService;
 import org.junit.jupiter.api.Test;
@@ -68,6 +69,14 @@ public class EmployeeServiceTest {
         verify(employeeRepository)
                 .updateEmployee(eq(1),
                 argThat(e -> !e.getActive()));
+    }
+
+    @Test
+    void should_can_not_modify_employee_when_employee_is_inactive() {
+        Employee employee = new Employee(null, "Tom", 20, "MALE", 10000.0);
+        employee.setActive(false);
+        when(employeeRepository.getEmployeeById(anyInt())).thenReturn(employee);
+        assertThrows(InvalidStatusException.class, () -> employeeService.updateEmployee(1, employee));
     }
 
 }
