@@ -1,5 +1,6 @@
 package com.example.demo;
 
+import com.google.gson.Gson;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,6 +25,19 @@ public class CompanyControllerTest {
         mockMvc.perform(delete("/companies"));
     }
 
+    private void createSpringCompany() throws Exception {
+        Gson gson = new Gson();
+        String spring = gson.toJson(new Company(null,"Spring"));
+
+        mockMvc.perform(post("/companies").contentType(MediaType.APPLICATION_JSON).content(spring));
+
+        /**
+         *   Gson gson = new Gson();
+         *   String spring = gson.toJson(new Company(null,"Spring"));
+         *   mockMvc.perform(post("/companies").contentType(MediaType.APPLICATION_JSON).content(spring));
+         */
+    }
+
     @Test
     void should_return_created_company_when_post_companies() throws Exception {
         String requestBody = """
@@ -41,17 +55,15 @@ public class CompanyControllerTest {
                 .andExpect(jsonPath("$.name").value("Spring"));
     }
 
-//    @Test
-//    void should_return_all_companies_when_no_param() throws Exception {
-//        Company spring = new Company();
-//        spring.setName("Spring");
-//        companyController.createCompany(spring);
-//
-//        mockMvc.perform(get("/companies").contentType(MediaType.APPLICATION_JSON))
-//                .andExpect(status().isOk())
-//                .andExpect(jsonPath("$.length()").value(1));
-//    }
-//
+    @Test
+    void should_return_all_companies_when_no_param() throws Exception {
+        createSpringCompany();
+
+        mockMvc.perform(get("/companies").contentType(MediaType.APPLICATION_JSON))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(1));
+    }
+
 //    @Test
 //    void should_return_company_when_get_id_found() throws Exception {
 //        Company spring = new Company();
@@ -65,7 +77,7 @@ public class CompanyControllerTest {
 //                .andExpect(jsonPath("$.id").value(company.getId()))
 //                .andExpect(jsonPath("$.name").value(company.getName()));
 //    }
-//
+
 //    @Test
 //    void should_return_company_when_put_with_id_found() throws Exception {
 //        Company spring = new Company();
