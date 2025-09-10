@@ -12,7 +12,8 @@ import org.mockito.Mock;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.*;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 /**
@@ -58,13 +59,15 @@ public class EmployeeServiceTest {
     }
 
     @Test
-    void should_can_not_modify_employee_when_employee_is_inactive() {
-        Employee employee = new Employee(null, "Tom", 20, "MALE", 10000.0);
-        employee.setActive(false);
-        when(employeeRepository.createEmployee(any(Employee.class))).thenReturn(employee);
+    void should_return_active_false_when_delete_a_employee() {
+        Employee employee = new Employee(null, "Tom", 28, "MALE", 10000.0);
+        assertTrue(employee.getActive());
+        when(employeeRepository.getEmployeeById(1)).thenReturn(employee);
 
-
+        employeeService.deleteEmployee(1);
+        verify(employeeRepository)
+                .updateEmployee(eq(1),
+                argThat(e -> !e.getActive()));
     }
-
 
 }
