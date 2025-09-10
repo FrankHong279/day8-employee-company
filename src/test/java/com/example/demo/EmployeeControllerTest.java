@@ -213,4 +213,16 @@ public class EmployeeControllerTest {
                 .andExpect(jsonPath("$.message").value("employee age less than 18 or greater than 65"));
     }
 
+    @Test
+    void should_return_invalid_age_exception_when_age_less_than_18() throws Exception {
+        Gson gson = new Gson();
+        String john = gson.toJson(new Employee(null, "John Smith", 15, "MALE", 60000.0));
+        // employee age less than 18 or greater than 65,InvalidAgeEmployeeException
+        mockMvc.perform(post("/employees")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(john))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.message").value("employee age less than 18 or greater than 65"));
+    }
+
 }
