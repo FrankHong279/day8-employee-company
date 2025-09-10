@@ -1,6 +1,7 @@
 package com.example.demo.service;
 
 import com.example.demo.entity.Employee;
+import com.example.demo.exception.InvalidAgeEmployeeException;
 import com.example.demo.repository.EmployeeRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -33,6 +34,15 @@ public class EmployeeService {
     }
 
     public Employee createEmployee(Employee employee) {
+        if (employee.getAge() == null) {
+            throw new InvalidAgeEmployeeException("employee age is null");
+        }
+        if(employee.getAge() < 18 || employee.getAge() > 65) {
+            throw new InvalidAgeEmployeeException("employee age less than 18 or greater than 65");
+        }
+        if(employee.getAge() > 30 && employee.getSalary() != null && employee.getSalary() < 20000) {
+            throw new InvalidAgeEmployeeException("employee age greater than 30 and salary less than 20000");
+        }
         return employeeRepository.createEmployee(employee);
     }
 

@@ -181,4 +181,21 @@ public class EmployeeControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.length()").value(5));
     }
+
+//    @Test
+//    void should_throw_exception_when_create_a_employee_greater_than_65_or_less_than_18() {
+//        String requestBody = """
+//                        {
+//                            "name": "John Smith",
+//                            "age": 28,
+//                            "gender": "MALE",
+//                            "salary": 60000
+//                        }
+//                """;
+//
+//        mockMvc.perform(get("/employees")
+//                        .contentType(MediaType.APPLICATION_JSON))
+//                .andExpect(status().isOk())
+//                .andExpect(jsonPath("$.length()").value(2));
+//    }
 }
