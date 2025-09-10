@@ -1,7 +1,11 @@
 package com.example.demo.service;
 
+import com.example.demo.entity.Company;
 import com.example.demo.repository.CompanyRepository;
 import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * @author HONGFR
@@ -17,5 +21,13 @@ public class CompanyService {
 
     public void empty() {
         companyRepository.empty();
+    }
+
+    public List<Company> getCompanies(Integer page, Integer size) {
+        return companyRepository.getCompanies(page, size);
+    }
+
+    public Company createCompany(Company company) {
+        return companyRepository.createCompany(company);
     }
 }
