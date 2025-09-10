@@ -2,7 +2,6 @@ package com.example.demo.controller;
 
 import com.example.demo.entity.Company;
 import com.example.demo.service.CompanyService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
@@ -40,14 +39,7 @@ public class CompanyController {
     @PutMapping("/{id}")
     @ResponseStatus(HttpStatus.OK)
     public Company updateCompany(@PathVariable int id, @RequestBody Company updatedCompany) {
-        Company found = null;
-        for (Company c : companies) {
-            if (c.getId().equals(id)) {
-                c.setName(updatedCompany.getName());
-                return c;
-            }
-        }
-        throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Company not found with id: " + id);
+       return companyService.updateCompany(id, updatedCompany);
     }
 
     @GetMapping("/{id}")

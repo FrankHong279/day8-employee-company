@@ -40,4 +40,15 @@ public class CompanyRepository {
         companies.add(company);
         return company;
     }
+
+    public Company updateCompany(int id, Company updatedCompany) {
+        Company found = null;
+        for (Company c : companies) {
+            if (c.getId().equals(id)) {
+                c.setName(updatedCompany.getName());
+                return c;
+            }
+        }
+        return null;
+    }
 }
