@@ -31,12 +31,6 @@ public class CompanyControllerTest {
         String spring = gson.toJson(new Company(null,"Spring"));
 
         mockMvc.perform(post("/companies").contentType(MediaType.APPLICATION_JSON).content(spring));
-
-        /**
-         *   Gson gson = new Gson();
-         *   String spring = gson.toJson(new Company(null,"Spring"));
-         *   mockMvc.perform(post("/companies").contentType(MediaType.APPLICATION_JSON).content(spring));
-         */
     }
 
     @Test
