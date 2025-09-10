@@ -11,8 +11,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
 
@@ -49,4 +48,12 @@ public class EmployeeServiceTest {
         when(employeeRepository.createEmployee(any(Employee.class))).thenReturn(employee);
         assertThrows(InvalidAgeAndSalaryException.class, () -> employeeService.createEmployee(employee));
     }
+
+    @Test
+    void should_return_active_status_when_create_a_employee_with_null_age() {
+        Employee employee = new Employee(null, "Tom", 31, "MALE", 10000.0);
+        when(employeeRepository.createEmployee(any(Employee.class))).thenReturn(employee);
+        assertTrue(employee.getActive());
+    }
+
 }

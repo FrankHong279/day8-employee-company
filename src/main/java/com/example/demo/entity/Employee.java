@@ -6,6 +6,7 @@ public class Employee {
     private Integer age;
     private String gender;
     private Double salary;
+    private boolean active;
     public Integer getId() {
         return id;
     }
@@ -21,6 +22,7 @@ public class Employee {
     public Double getSalary() {
         return salary;
     }
+    public boolean getActive() {return active;}
     public void setId(int id) {
         this.id = id;
     }
@@ -43,5 +45,6 @@ public class Employee {
         this.age = age;
         this.gender = gender;
         this.salary = salary;
+        this.active = true;
     }
 }
