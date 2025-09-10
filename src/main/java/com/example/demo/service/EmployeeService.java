@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Stream;
 
 /**
@@ -24,18 +25,39 @@ public class EmployeeService {
     }
 
     public List<Employee> getEmployees(String gender, Integer page, Integer size) {
-       return employeeRepository.getEmployees(gender, page, size);
+        return employeeRepository.getEmployees(gender, page, size);
     }
 
     public Employee getEmployeeById(int id) {
         Employee employee = employeeRepository.getEmployeeById(id);
-        if(employee == null){
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND,"Employee not found with id: " + id);
+        if (employee == null) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Employee not found with id: " + id);
         }
         return employee;
     }
 
     public Employee createEmployee(Employee employee) {
         return employeeRepository.createEmployee(employee);
+    }
+
+    public Employee updateEmployee(int id, Employee updatedEmployee) {
+        Employee employee = employeeRepository.getEmployeeById(id);
+        if (employee == null) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Employee not found with id: " + id);
+        }
+        employeeRepository.updateEmployee(id, updatedEmployee);
+        return employee;
+    }
+
+    public void deleteEmployee(int id) {
+        Employee employee = employeeRepository.getEmployeeById(id);
+        if (employee == null) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Employee not found with id: " + id);
+        }
+        employeeRepository.deleteEmployee(id);
+    }
+
+    public void empty() {
+        employeeRepository.empty();
     }
 }

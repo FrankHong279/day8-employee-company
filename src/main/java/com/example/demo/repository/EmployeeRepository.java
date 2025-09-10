@@ -11,6 +11,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Stream;
 
 /**
@@ -44,5 +45,38 @@ public class EmployeeRepository {
         employee.setId(employees.size() + 1);
         employees.add(employee);
         return employee;
+    }
+
+    public Employee updateEmployee(int id, Employee updatedEmployee) {
+        Employee found = null;
+        for (Employee e : employees) {
+            if (Objects.equals(e.getId(), id)) {
+                found = e;
+                break;
+            }
+        }
+        if (found == null) {
+            return null;
+        }
+        found.setName(updatedEmployee.getName());
+        found.setAge(updatedEmployee.getAge());
+        found.setGender(updatedEmployee.getGender());
+        found.setSalary(updatedEmployee.getSalary());
+        return found;
+    }
+
+    public void deleteEmployee(int id) {
+        Employee found = null;
+        for (Employee e : employees) {
+            if (e.getId() == id) {
+                found = e;
+                break;
+            }
+        }
+        employees.remove(found);
+    }
+
+    public void empty() {
+        employees.clear();
     }
 }
