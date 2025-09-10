@@ -43,4 +43,10 @@ public class CompanyController {
     public Company getCompanyById(@PathVariable int id) {
         return companyService.getCompanyById(id);
     }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteCompany(@PathVariable int id) {
+        companyService.deleteCompany(id);
+    }
 }

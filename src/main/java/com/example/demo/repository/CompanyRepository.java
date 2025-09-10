@@ -54,5 +54,16 @@ public class CompanyRepository {
         return null;
     }
 
-
+    public void deleteCompany(int id) {
+        Company found = null;
+        for (Company c : companies) {
+            if (c.getId().equals(id)) {
+                found = c;
+                break;
+            }
+        }
+        if (found != null) {
+            companies.remove(found);
+        }
+    }
 }
