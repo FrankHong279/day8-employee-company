@@ -43,9 +43,12 @@ public class CompanyRepository {
 
     public Company updateCompany(int id, Company updatedCompany) {
         Company found = null;
+        return getCompanyById(id);
+    }
+
+    public Company getCompanyById(int id) {
         for (Company c : companies) {
             if (c.getId().equals(id)) {
-                c.setName(updatedCompany.getName());
                 return c;
             }
         }
