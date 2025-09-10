@@ -225,4 +225,24 @@ public class EmployeeControllerTest {
                 .andExpect(jsonPath("$.message").value("employee age less than 18 or greater than 65"));
     }
 
+    @Test
+    void should_return_invalid_status_exception_when_update_inactive_employee() throws Exception {
+        createJohnSmith();
+        mockMvc.perform(delete("/employees/" + 1))
+                .andExpect(status().isNoContent());
+        String requestBody = """
+                        {
+                            "name": "John Smith",
+                            "age": 50,
+                            "gender": "MALE",
+                            "salary": 60000
+                        }
+                """;
+        mockMvc.perform(put("/employees/" + 1)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(requestBody))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.message").value("Cannot update inactive employee with id: 1"));
+    }
+
 }

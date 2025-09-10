@@ -1,6 +1,7 @@
 package com.example.demo.controller.advice;
 
 import com.example.demo.exception.InvalidAgeEmployeeException;
+import com.example.demo.exception.InvalidStatusException;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
@@ -23,6 +24,12 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(InvalidAgeEmployeeException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     public ResponseException invalidAgeEmployeeExceptionHandler(Exception e) {
+        return new ResponseException(e.getMessage());
+    }
+
+    @ExceptionHandler(InvalidStatusException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public ResponseException invalidStatusExceptionHandler(Exception e) {
         return new ResponseException(e.getMessage());
     }
 }
