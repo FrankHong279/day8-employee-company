@@ -36,4 +36,12 @@ public class EmployeeServiceTest {
         assertEquals(employeeResult.getAge(),employee.getAge());
     }
 
+    @Test
+    void should_throw_exception_when_create_a_employee_of_greater_than_65_years_old_or_less_than_18(){
+        Employee employee = new Employee(null, "Tom", 16, "MALE", 20000.0);
+        when(employeeRepository.createEmployee(any(Employee.class))).thenReturn(employee);
+        assertThrows(InvalidAgeEmployeeException.class, () -> employeeService.createEmployee(employee));
+    }
+
+
 }
