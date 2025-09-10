@@ -56,17 +56,8 @@ public class EmployeeControllerTest {
 
     @Test
     void should_return_all_employee() throws Exception {
-//        employeeController.createEmployee(johnSmith());
-//        employeeController.createEmployee(janeDoe());
-//        return employee("Jane Doe", 22, "FEMALE", 60000.0);
-//        return employee("John Smith", 28, "MALE", 60000.0);
-        Gson gson = new Gson();
-        String jane = gson.toJson(new Employee(null, "Jane Doe", 22, "FEMALE", 60000.0)).toString();
-        String john = gson.toJson(new Employee(null, "John Smith", 28, "MALE", 60000.0)).toString();
-
-        mockMvc.perform(post("/employees").contentType(MediaType.APPLICATION_JSON).content(jane));
-        mockMvc.perform(post("/employees").contentType(MediaType.APPLICATION_JSON).content(john));
-
+        createJohnSmith();
+        createJaneDoe();
         String requestBody = """
                         {
                             "name": "John Smith",
