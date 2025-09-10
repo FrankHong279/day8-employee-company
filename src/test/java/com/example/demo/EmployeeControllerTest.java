@@ -22,14 +22,14 @@ public class EmployeeControllerTest {
 
     private void createJohnSmith() throws Exception {
         Gson gson = new Gson();
-        String john = gson.toJson(new Employee(null, "John Smith", 28, "MALE", 60000.0)).toString();
+        String john = gson.toJson(new Employee(null, "John Smith", 28, "MALE", 60000.0));
 
         mockMvc.perform(post("/employees").contentType(MediaType.APPLICATION_JSON).content(john));
     }
 
     private void createJaneDoe() throws Exception {
         Gson gson = new Gson();
-        String jane = gson.toJson(new Employee(null, "Jane Doe", 22, "FEMALE", 60000.0)).toString();
+        String jane = gson.toJson(new Employee(null, "Jane Doe", 22, "FEMALE", 60000.0));
 
         mockMvc.perform(post("/employees").contentType(MediaType.APPLICATION_JSON).content(jane));
     }
@@ -50,15 +50,6 @@ public class EmployeeControllerTest {
     void should_return_all_employee() throws Exception {
         createJohnSmith();
         createJaneDoe();
-        String requestBody = """
-                        {
-                            "name": "John Smith",
-                            "age": 28,
-                            "gender": "MALE",
-                            "salary": 60000
-                        }
-                """;
-
         mockMvc.perform(get("/employees")
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
