@@ -4,16 +4,12 @@ import com.example.demo.entity.Company;
 import com.example.demo.service.CompanyService;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.server.ResponseStatusException;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @RestController
 @RequestMapping("/companies")
 public class CompanyController {
-    private final List<Company> companies = new ArrayList<>();
-
     private final CompanyService companyService;
 
     public CompanyController(CompanyService companyService) {
@@ -46,22 +42,5 @@ public class CompanyController {
     @ResponseStatus(HttpStatus.OK)
     public Company getCompanyById(@PathVariable int id) {
         return companyService.getCompanyById(id);
-    }
-
-    @DeleteMapping("/{id}")
-    @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void deleteCompany(@PathVariable int id) {
-        Company found = null;
-        for (Company c : companies) {
-            if (c.getId().equals(id)) {
-                found = c;
-                break;
-            }
-        }
-        if (found != null) {
-            companies.remove(found);
-            return;
-        }
-        throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Company not found with id: " + id);
     }
 }
