@@ -51,9 +51,20 @@ public class EmployeeServiceTest {
 
     @Test
     void should_return_active_status_when_create_a_employee_with_null_age() {
-        Employee employee = new Employee(null, "Tom", 31, "MALE", 10000.0);
+        Employee employee = new Employee(null, "Tom", 28, "MALE", 10000.0);
         when(employeeRepository.createEmployee(any(Employee.class))).thenReturn(employee);
-        assertTrue(employee.getActive());
+        Employee employee1 = employeeService.createEmployee(employee);
+        assertTrue(employee1.getActive());
     }
+
+    @Test
+    void should_can_not_modify_employee_when_employee_is_inactive() {
+        Employee employee = new Employee(null, "Tom", 20, "MALE", 10000.0);
+        employee.setActive(false);
+        when(employeeRepository.createEmployee(any(Employee.class))).thenReturn(employee);
+
+
+    }
+
 
 }
