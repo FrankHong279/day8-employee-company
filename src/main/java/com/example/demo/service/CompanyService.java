@@ -32,11 +32,11 @@ public class CompanyService {
     }
 
     public Company updateCompany(int id, Company updatedCompany) {
-        Company company = companyRepository.updateCompany(id, updatedCompany);
+        Company company = companyRepository.getCompanyById(id);
         if (company == null) {
             throw new InvalidCompanyIdException("Company not found with id: " + id);
         }
-        return company;
+        return companyRepository.updateCompany(id, updatedCompany);
     }
 
     public Company getCompanyById(int id) {
@@ -45,5 +45,13 @@ public class CompanyService {
             throw new InvalidCompanyIdException("Company not found with id: " + id);
         }
         return company;
+    }
+
+    public void deleteCompany(int id) {
+        Company company = companyRepository.getCompanyById(id);
+        if (company == null) {
+            throw new InvalidCompanyIdException("Company not found with id: " + id);
+        }
+        companyRepository.deleteCompany(id);
     }
 }
