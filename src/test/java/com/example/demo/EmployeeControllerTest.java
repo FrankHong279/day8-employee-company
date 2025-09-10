@@ -198,4 +198,21 @@ public class EmployeeControllerTest {
 //                .andExpect(status().isOk())
 //                .andExpect(jsonPath("$.length()").value(2));
 //    }
+
+    @Test
+    void should_create_employee_return_active_employee() throws Exception {
+        String requestBody = """
+                        {
+                            "name": "John Smith",
+                            "age": 28,
+                            "gender": "MALE",
+                            "salary": 60000
+                        }
+                """;
+        mockMvc.perform(post("/employees")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(requestBody))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.active").value(true));
+    }
 }
