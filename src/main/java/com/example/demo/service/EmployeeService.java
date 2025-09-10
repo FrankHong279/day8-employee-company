@@ -56,7 +56,7 @@ public class EmployeeService {
         if (!employee.getActive()){
             throw new InvalidStatusException("Cannot update inactive employee with id: " + id);
         }
-        return employee;
+        return employeeRepository.updateEmployee(id, updatedEmployee);
     }
 
     public void deleteEmployee(int id) {
