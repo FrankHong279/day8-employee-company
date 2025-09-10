@@ -1,13 +1,7 @@
 package com.example.demo.repository;
 
 import com.example.demo.entity.Employee;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Repository;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -17,7 +11,6 @@ import java.util.stream.Stream;
 /**
  * @author HONGFR
  * @version 1.0
- * @date 9/10/2025 11:08 AM
  */
 @Repository
 public class EmployeeRepository {

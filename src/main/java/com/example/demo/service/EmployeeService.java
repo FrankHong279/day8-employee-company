@@ -37,11 +37,10 @@ public class EmployeeService {
     }
 
     public Employee updateEmployee(int id, Employee updatedEmployee) {
-        Employee employee = employeeRepository.getEmployeeById(id);
+        Employee employee = employeeRepository.updateEmployee(id, updatedEmployee);
         if (employee == null) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Employee not found with id: " + id);
         }
-        employeeRepository.updateEmployee(id, updatedEmployee);
         return employee;
     }
 
