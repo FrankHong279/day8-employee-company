@@ -173,23 +173,6 @@ public class EmployeeControllerTest {
                 .andExpect(jsonPath("$.length()").value(5));
     }
 
-//    @Test
-//    void should_throw_exception_when_create_a_employee_greater_than_65_or_less_than_18() {
-//        String requestBody = """
-//                        {
-//                            "name": "John Smith",
-//                            "age": 28,
-//                            "gender": "MALE",
-//                            "salary": 60000
-//                        }
-//                """;
-//
-//        mockMvc.perform(get("/employees")
-//                        .contentType(MediaType.APPLICATION_JSON))
-//                .andExpect(status().isOk())
-//                .andExpect(jsonPath("$.length()").value(2));
-//    }
-
     @Test
     void should_create_employee_return_active_employee() throws Exception {
         String requestBody = """
@@ -217,4 +200,17 @@ public class EmployeeControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.active").value(false));
     }
+
+    @Test
+    void should_return_invalid_age_exception_when_age_greater_than_65() throws Exception {
+        Gson gson = new Gson();
+        String john = gson.toJson(new Employee(null, "John Smith", 70, "MALE", 60000.0));
+        // employee age less than 18 or greater than 65,InvalidAgeEmployeeException
+        mockMvc.perform(post("/employees")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(john))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.message").value("employee age less than 18 or greater than 65"));
+    }
+
 }
