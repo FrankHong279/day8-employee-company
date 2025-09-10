@@ -38,6 +38,7 @@ public class Employee {
     public void setSalary(double salary) {
         this.salary = salary;
     }
+    public void setActive(boolean active) {this.active = active;}
 
     public Employee(Integer id, String name, Integer age, String gender, Double salary) {
         this.id = id;

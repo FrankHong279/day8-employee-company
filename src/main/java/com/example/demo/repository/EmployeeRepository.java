@@ -66,7 +66,10 @@ public class EmployeeRepository {
                 break;
             }
         }
-        employees.remove(found);
+        if (found == null) {
+            return;
+        }
+        found.setActive(false);
     }
 
     public void empty() {

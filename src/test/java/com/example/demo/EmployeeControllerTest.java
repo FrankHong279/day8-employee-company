@@ -215,4 +215,15 @@ public class EmployeeControllerTest {
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.active").value(true));
     }
+
+    @Test
+    void should_delete_employee_return_in_active_employee() throws Exception {
+        createJohnSmith();
+        mockMvc.perform(delete("/employees/" + 1))
+                .andExpect(status().isNoContent());
+        mockMvc.perform(get("/employees/1")
+                        .contentType(MediaType.APPLICATION_JSON))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.active").value(false));
+    }
 }
