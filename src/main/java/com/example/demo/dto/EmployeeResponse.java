@@ -55,7 +55,7 @@ public class EmployeeResponse {
         this.gender = gender;
     }
 
-    public boolean isActive() {
+    public boolean getActive() {
         return active;
     }
 
