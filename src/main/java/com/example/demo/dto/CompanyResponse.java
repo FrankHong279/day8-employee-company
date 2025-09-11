@@ -25,4 +25,13 @@ public class CompanyResponse {
     public void setName(String name) {
         this.name = name;
     }
+
+    public List<EmployeeResponse> getEmployees() {
+        return employees;
+    }
+
+    public void setEmployees(List<EmployeeResponse> employees) {
+        this.employees = employees;
+    }
 }
+
