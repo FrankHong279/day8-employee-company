@@ -4,12 +4,15 @@ import com.example.demo.entity.Employee;
 import com.example.demo.exception.InvalidAgeAndSalaryException;
 import com.example.demo.exception.InvalidAgeEmployeeException;
 import com.example.demo.exception.InvalidStatusException;
-import com.example.demo.repository.EmployeeRepository;
+import com.example.demo.repository.IEmployeeRepository;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
+import java.util.Optional;
 
 /**
  * @author HONGFR
@@ -17,58 +20,70 @@ import java.util.List;
  */
 @Service
 public class EmployeeService {
-    private final EmployeeRepository employeeRepository;
+    private final IEmployeeRepository employeeRepository;
 
-    public EmployeeService(EmployeeRepository employeeRepository) {
+    public EmployeeService(IEmployeeRepository employeeRepository) {
         this.employeeRepository = employeeRepository;
     }
 
     public List<Employee> getEmployees(String gender, Integer page, Integer size) {
-        return employeeRepository.getEmployees(gender, page, size);
+        if (gender == null) {
+            if (page == null || size == null) {
+                return employeeRepository.findAll();
+            } else {
+                PageRequest pageable = PageRequest.of(page - 1, size);
+                return employeeRepository.findAll(pageable).toList();
+            }
+        } else {
+            if (page == null || size == null) {
+                return employeeRepository.findEmployeesByGender(gender);
+            } else {
+                Pageable pageable = PageRequest.of(page - 1, size);
+                return employeeRepository.findEmployeesByGender(gender, pageable);
+            }
+        }
     }
 
     public Employee getEmployeeById(int id) {
-        Employee employee = employeeRepository.getEmployeeById(id);
-        if (employee == null) {
+        Optional<Employee> employee = employeeRepository.findById(id);
+        if (employee.isEmpty()) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Employee not found with id: " + id);
         }
-        return employee;
+        return employee.get();
     }
 
     public Employee createEmployee(Employee employee) {
-        if (employee.getAge() == null) {
+        Integer age = employee.getAge();
+        if (age == null) {
             throw new InvalidAgeEmployeeException("employee age is null");
         }
-        if(employee.getAge() < 18 || employee.getAge() > 65) {
+        if (age < 18 || age > 65) {
             throw new InvalidAgeEmployeeException("employee age less than 18 or greater than 65");
         }
-        if(employee.getAge() > 30 && employee.getSalary() != null && employee.getSalary() < 20000) {
+        if (age > 30 && employee.getSalary() != null && employee.getSalary() < 20000) {
             throw new InvalidAgeAndSalaryException("employee age greater than 30 and salary less than 20000");
         }
-        return employeeRepository.createEmployee(employee);
+        employee.setActive(true);
+        return employeeRepository.save(employee);
     }
 
     public Employee updateEmployee(int id, Employee updatedEmployee) {
-        Employee employee = employeeRepository.getEmployeeById(id);
-        if (employee == null) {
+        Optional<Employee> employee = employeeRepository.findById(id);
+        if (employee.isEmpty()) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Employee not found with id: " + id);
         }
-        if (!employee.getActive()){
+        if (!employee.get().getActive()) {
             throw new InvalidStatusException("Cannot update inactive employee with id: " + id);
         }
-        return employeeRepository.updateEmployee(id, updatedEmployee);
+        //如果updatedEmployee中有id，则以path中的id为准，忽略body中的id
+        updatedEmployee.setId(id);
+        return employeeRepository.save(updatedEmployee);
     }
 
     public void deleteEmployee(int id) {
-        Employee employee = employeeRepository.getEmployeeById(id);
-        if (employee == null) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Employee not found with id: " + id);
-        }
+        Employee employee = getEmployeeById(id);
         employee.setActive(false);
-        employeeRepository.updateEmployee(id,employee);
+        employeeRepository.save(employee);
     }
 
-    public void empty() {
-        employeeRepository.empty();
-    }
 }

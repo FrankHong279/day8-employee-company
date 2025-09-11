@@ -8,6 +8,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.web.servlet.MockMvc;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
@@ -19,6 +20,17 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 public class EmployeeControllerTest {
     @Autowired
     private MockMvc mockMvc;
+
+    //不希望暴露三层架构的细节到测试代码中
+    @Autowired
+    private JdbcTemplate jdbcTemplate;
+
+    @BeforeEach
+    void cleanEmployees(){
+        jdbcTemplate.execute("TRUNCATE table employee;");
+//        jdbcTemplate.execute("DELETE FROM employee;");
+//        jdbcTemplate.execute("ALTER TABLE employee AUTO_INCREMENT=1;");
+    }
 
     private void createJohnSmith() throws Exception {
         Gson gson = new Gson();
@@ -32,11 +44,6 @@ public class EmployeeControllerTest {
         String jane = gson.toJson(new Employee(null, "Jane Doe", 22, "FEMALE", 60000.0));
 
         mockMvc.perform(post("/employees").contentType(MediaType.APPLICATION_JSON).content(jane));
-    }
-
-    @BeforeEach
-    void cleanEmployees() throws Exception {
-        mockMvc.perform(delete("/employees"));
     }
 
     @Test
