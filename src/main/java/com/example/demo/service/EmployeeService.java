@@ -1,5 +1,7 @@
 package com.example.demo.service;
 
+import com.example.demo.dto.EmployeeResponse;
+import com.example.demo.dto.mapper.EmployeeMapper;
 import com.example.demo.entity.Employee;
 import com.example.demo.exception.InvalidAgeAndSalaryException;
 import com.example.demo.exception.InvalidAgeEmployeeException;
@@ -21,38 +23,42 @@ import java.util.Optional;
 @Service
 public class EmployeeService {
     private final IEmployeeRepository employeeRepository;
+    private final EmployeeMapper employeeMapper;
 
-    public EmployeeService(IEmployeeRepository employeeRepository) {
+    public EmployeeService(IEmployeeRepository employeeRepository, EmployeeMapper employeeMapper) {
         this.employeeRepository = employeeRepository;
+        this.employeeMapper = employeeMapper;
     }
 
-    public List<Employee> getEmployees(String gender, Integer page, Integer size) {
+    public List<EmployeeResponse> getEmployees(String gender, Integer page, Integer size) {
+        List<Employee> employees = null;
         if (gender == null) {
             if (page == null || size == null) {
-                return employeeRepository.findAll();
+                employees = employeeRepository.findAll();
             } else {
                 PageRequest pageable = PageRequest.of(page - 1, size);
-                return employeeRepository.findAll(pageable).toList();
+                employees = employeeRepository.findAll(pageable).toList();
             }
         } else {
             if (page == null || size == null) {
-                return employeeRepository.findEmployeesByGender(gender);
+                employees = employeeRepository.findEmployeesByGender(gender);
             } else {
                 Pageable pageable = PageRequest.of(page - 1, size);
-                return employeeRepository.findEmployeesByGender(gender, pageable);
+                employees = employeeRepository.findEmployeesByGender(gender, pageable);
             }
         }
+        return employeeMapper.toResponse(employees);
     }
 
-    public Employee getEmployeeById(int id) {
+    public EmployeeResponse getEmployeeById(int id) {
         Optional<Employee> employee = employeeRepository.findById(id);
         if (employee.isEmpty()) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Employee not found with id: " + id);
         }
-        return employee.get();
+        return employeeMapper.toResponse(employee.get());
     }
 
-    public Employee createEmployee(Employee employee) {
+    public EmployeeResponse createEmployee(Employee employee) {
         Integer age = employee.getAge();
         if (age == null) {
             throw new InvalidAgeEmployeeException("employee age is null");
@@ -64,10 +70,10 @@ public class EmployeeService {
             throw new InvalidAgeAndSalaryException("employee age greater than 30 and salary less than 20000");
         }
         employee.setActive(true);
-        return employeeRepository.save(employee);
+        return employeeMapper.toResponse(employeeRepository.save(employee));
     }
 
-    public Employee updateEmployee(int id, Employee updatedEmployee) {
+    public EmployeeResponse updateEmployee(int id, Employee updatedEmployee) {
         Optional<Employee> employee = employeeRepository.findById(id);
         if (employee.isEmpty()) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Employee not found with id: " + id);
@@ -77,13 +83,18 @@ public class EmployeeService {
         }
         //如果updatedEmployee中有id，则以path中的id为准，忽略body中的id
         updatedEmployee.setId(id);
-        return employeeRepository.save(updatedEmployee);
+        return employeeMapper.toResponse(employeeRepository.save(updatedEmployee));
     }
 
     public void deleteEmployee(int id) {
-        Employee employee = getEmployeeById(id);
-        employee.setActive(false);
-        employeeRepository.save(employee);
+        Optional<Employee> employee = employeeRepository.findById(id);
+        if(employee.isEmpty()){
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Employee not found with id: " + id);
+        }
+        Employee employee1 = employee.get();
+//        Employee entity = employeeMapper.toEntity(employeeResponse);
+        employee1.setActive(false);
+        employeeRepository.save(employee1);
     }
 
 }

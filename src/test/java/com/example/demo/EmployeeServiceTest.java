@@ -1,5 +1,7 @@
 package com.example.demo;
 
+import com.example.demo.dto.EmployeeResponse;
+import com.example.demo.dto.mapper.EmployeeMapper;
 import com.example.demo.entity.Employee;
 import com.example.demo.exception.InvalidAgeAndSalaryException;
 import com.example.demo.exception.InvalidAgeEmployeeException;
@@ -31,11 +33,15 @@ public class EmployeeServiceTest {
     @Mock
     private IEmployeeRepository employeeRepository;
 
+    @Mock
+    private EmployeeMapper employeeMapper;
+
     @Test
     void should_return_employee_when_create_a_employee() {
         Employee employee = new Employee(null, "Tom", 20, "MALE", 20000.0);
-        when(employeeRepository.save(any(Employee.class))).thenReturn(employee);
-        Employee employeeResult = employeeService.createEmployee(employee);
+        EmployeeResponse employeeResponse = new EmployeeResponse(null, "Tom", 20, "MALE", true);
+        when(employeeMapper.toResponse(employeeRepository.save(any(Employee.class)))).thenReturn(employeeResponse);
+        EmployeeResponse employeeResult = employeeService.createEmployee(employee);
         assertEquals(employeeResult.getAge(),employee.getAge());
     }
 
@@ -56,8 +62,9 @@ public class EmployeeServiceTest {
     @Test
     void should_return_active_status_when_create_a_employee_with_null_age() {
         Employee employee = new Employee(null, "Tom", 28, "MALE", 10000.0);
-        when(employeeRepository.save(any(Employee.class))).thenReturn(employee);
-        Employee employee1 = employeeService.createEmployee(employee);
+        EmployeeResponse employeeResponse = new EmployeeResponse(null, "Tom", 20, "MALE", true);
+        when(employeeMapper.toResponse(employeeRepository.save(any(Employee.class)))).thenReturn(employeeResponse);
+        EmployeeResponse employee1 = employeeService.createEmployee(employee);
         assertTrue(employee1.getActive());
     }
 

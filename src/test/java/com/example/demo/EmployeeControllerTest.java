@@ -27,9 +27,8 @@ public class EmployeeControllerTest {
 
     @BeforeEach
     void cleanEmployees(){
-        jdbcTemplate.execute("TRUNCATE table employee;");
-//        jdbcTemplate.execute("DELETE FROM employee;");
-//        jdbcTemplate.execute("ALTER TABLE employee AUTO_INCREMENT=1;");
+        jdbcTemplate.execute("DELETE FROM employee;");
+        jdbcTemplate.execute("ALTER TABLE employee AUTO_INCREMENT=1;");
     }
 
     private void createJohnSmith() throws Exception {
@@ -85,8 +84,7 @@ public class EmployeeControllerTest {
                 .andExpect(jsonPath("$[0].id").value("1"))
                 .andExpect(jsonPath("$[0].name").value("John Smith"))
                 .andExpect(jsonPath("$[0].age").value("28"))
-                .andExpect(jsonPath("$[0].gender").value("MALE"))
-                .andExpect(jsonPath("$[0].salary").value(60000.0));
+                .andExpect(jsonPath("$[0].gender").value("MALE"));
     }
 
     @Test
@@ -107,8 +105,7 @@ public class EmployeeControllerTest {
                 .andExpect(jsonPath("$.id").isNumber())
                 .andExpect(jsonPath("$.name").value("John Smith"))
                 .andExpect(jsonPath("$.age").value(28))
-                .andExpect(jsonPath("$.gender").value("MALE"))
-                .andExpect(jsonPath("$.salary").value(60000));
+                .andExpect(jsonPath("$.gender").value("MALE"));
     }
 
     @Test
@@ -131,8 +128,7 @@ public class EmployeeControllerTest {
                 .andExpect(jsonPath("$.length()").value(1))
                 .andExpect(jsonPath("$[0].name").value("John Smith"))
                 .andExpect(jsonPath("$[0].age").value(28))
-                .andExpect(jsonPath("$[0].gender").value("MALE"))
-                .andExpect(jsonPath("$[0].salary").value(60000.0));
+                .andExpect(jsonPath("$[0].gender").value("MALE"));
     }
 
     @Test
@@ -161,8 +157,7 @@ public class EmployeeControllerTest {
                 )
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.id").value(1))
-                .andExpect(jsonPath("$.age").value(29))
-                .andExpect(jsonPath("$.salary").value(65000.0));
+                .andExpect(jsonPath("$.age").value(29));
     }
 
     @Test

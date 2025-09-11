@@ -27,7 +27,8 @@ public class CompanyControllerTest {
 
     @BeforeEach
     void cleanCompanies(){
-        jdbcTemplate.execute("TRUNCATE table company;");
+        jdbcTemplate.execute("DELETE FROM company;");
+        jdbcTemplate.execute("ALTER TABLE company AUTO_INCREMENT=1;");
     }
 
     private void createSpringCompany() throws Exception {
