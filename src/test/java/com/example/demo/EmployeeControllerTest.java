@@ -247,4 +247,24 @@ public class EmployeeControllerTest {
                 .andExpect(jsonPath("$.message").value("Cannot update inactive employee with id: 1"));
     }
 
+    @Test
+    void should_return_employee_sort_by_age_when_get_employee_by_gender() throws Exception {
+        createJaneDoe();
+        Gson gson = new Gson();
+        String john1 = gson.toJson(new Employee(null, "John Smith1", 29, "MALE", 60000.0));
+        String john2 = gson.toJson(new Employee(null, "John Smith2", 30, "MALE", 60000.0));
+        String john3 = gson.toJson(new Employee(null, "John Smith3", 31, "MALE", 60000.0));
+
+        mockMvc.perform(post("/employees").contentType(MediaType.APPLICATION_JSON).content(john1));
+        mockMvc.perform(post("/employees").contentType(MediaType.APPLICATION_JSON).content(john2));
+        mockMvc.perform(post("/employees").contentType(MediaType.APPLICATION_JSON).content(john3));
+
+        mockMvc.perform(get("/employees?gender=male")
+                        .contentType(MediaType.APPLICATION_JSON))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(3))
+                .andExpect(jsonPath("$[0].age").value("31"))
+                .andExpect(jsonPath("$[0].gender").value("MALE"));
+    }
+
 }

@@ -41,10 +41,10 @@ public class EmployeeService {
             }
         } else {
             if (page == null || size == null) {
-                employees = employeeRepository.findEmployeesByGender(gender);
+                employees = employeeRepository.findEmployeesByGenderOrderByAgeDesc(gender);
             } else {
                 Pageable pageable = PageRequest.of(page - 1, size);
-                employees = employeeRepository.findEmployeesByGender(gender, pageable);
+                employees = employeeRepository.findEmployeesByGenderOrderByAgeDesc(gender, pageable);
             }
         }
         return employeeMapper.toResponse(employees);
@@ -96,5 +96,4 @@ public class EmployeeService {
         employee1.setActive(false);
         employeeRepository.save(employee1);
     }
-
 }
