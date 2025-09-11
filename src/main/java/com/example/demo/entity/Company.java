@@ -2,6 +2,7 @@ package com.example.demo.entity;
 
 import jakarta.persistence.*;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -14,7 +15,7 @@ public class Company {
 
     @OneToMany(cascade = CascadeType.ALL)
     @JoinColumn(name = "company_id")
-    private List<Employee> employees;
+    private List<Employee> employees = new ArrayList<>();
 
     public List<Employee> getEmployees() {
         return employees;
