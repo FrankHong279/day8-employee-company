@@ -1,11 +1,15 @@
 package com.example.demo.dto;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * @author HONGFR
  * @version 1.0
  */
 public class CompanyResponse {
     private String name;
+    private List<EmployeeResponse> employees = new ArrayList<>();
 
     public CompanyResponse(String name) {
         this.name = name;
