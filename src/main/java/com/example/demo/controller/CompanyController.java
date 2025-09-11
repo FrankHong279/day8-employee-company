@@ -30,7 +30,7 @@ public class CompanyController {
 
     @PutMapping("/{id}")
     @ResponseStatus(HttpStatus.OK)
-    public Company updateCompany(@PathVariable int id, @RequestBody Company updatedCompany) {
+    public CompanyResponse updateCompany(@PathVariable int id, @RequestBody Company updatedCompany) {
        return companyService.updateCompany(id, updatedCompany);
     }
 

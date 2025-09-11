@@ -40,13 +40,13 @@ public class CompanyService {
         return companyMapper.toResponse(companyRepository.save(company));
     }
 
-    public Company updateCompany(int id, Company updatedCompany) {
+    public CompanyResponse updateCompany(int id, Company updatedCompany) {
         Optional<Company> company = companyRepository.findById(id);
         if (company.isEmpty()) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Company not found with id: " + id);
         }
         updatedCompany.setId(id);
-        return companyRepository.save(updatedCompany);
+        return companyMapper.toResponse(companyRepository.save(updatedCompany));
     }
 
     public Company getCompanyById(int id) {
