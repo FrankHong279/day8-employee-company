@@ -36,8 +36,8 @@ public class CompanyService {
         }
     }
 
-    public Company createCompany(Company company) {
-        return companyRepository.save(company);
+    public CompanyResponse createCompany(Company company) {
+        return companyMapper.toResponse(companyRepository.save(company));
     }
 
     public Company updateCompany(int id, Company updatedCompany) {
