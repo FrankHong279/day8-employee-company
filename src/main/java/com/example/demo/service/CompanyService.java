@@ -38,7 +38,7 @@ public class CompanyService {
     public Company updateCompany(int id, Company updatedCompany) {
         Optional<Company> company = companyRepository.findById(id);
         if (company.isEmpty()) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Employee not found with id: " + id);
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Company not found with id: " + id);
         }
         updatedCompany.setId(id);
         return companyRepository.save(updatedCompany);
@@ -47,7 +47,7 @@ public class CompanyService {
     public Company getCompanyById(int id) {
         Optional<Company> company = companyRepository.findById(id);
         if (company.isEmpty()) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Employee not found with id: " + id);
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Company not found with id: " + id);
         }
         return company.orElse(null);
     }
@@ -55,7 +55,7 @@ public class CompanyService {
     public void deleteCompany(int id) {
         Optional<Company> company = companyRepository.findById(id);
         if (company.isEmpty()) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Employee not found with id: " + id);
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Company not found with id: " + id);
         }
         companyRepository.delete(company.get());
     }
