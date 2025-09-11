@@ -3,7 +3,6 @@ package com.example.demo.dto.mapper;
 import com.example.demo.dto.CompanyResponse;
 import com.example.demo.entity.Company;
 import org.springframework.beans.BeanUtils;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.util.List;

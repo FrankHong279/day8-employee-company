@@ -1,5 +1,7 @@
 package com.example.demo.service;
 
+import com.example.demo.dto.CompanyResponse;
+import com.example.demo.dto.mapper.CompanyMapper;
 import com.example.demo.entity.Company;
 import com.example.demo.repository.ICompanyRepository;
 import org.springframework.data.domain.PageRequest;
@@ -18,16 +20,19 @@ import java.util.Optional;
 public class CompanyService {
     private final ICompanyRepository companyRepository;
 
-    public CompanyService(ICompanyRepository companyRepository) {
+    private final CompanyMapper companyMapper;
+
+    public CompanyService(ICompanyRepository companyRepository, CompanyMapper companyMapper) {
         this.companyRepository = companyRepository;
+        this.companyMapper = companyMapper;
     }
 
-    public List<Company> getCompanies(Integer page, Integer size) {
+    public List<CompanyResponse> getCompanies(Integer page, Integer size) {
         if (page == null || size == null) {
-            return companyRepository.findAll();
+            return companyMapper.toResponse(companyRepository.findAll());
         } else {
             PageRequest pageRequest = PageRequest.of(page - 1, size);
-            return companyRepository.findAll(pageRequest).toList();
+            return companyMapper.toResponse(companyRepository.findAll(pageRequest).toList());
         }
     }
 
