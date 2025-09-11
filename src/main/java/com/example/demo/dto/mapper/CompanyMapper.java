@@ -1,5 +1,6 @@
 package com.example.demo.dto.mapper;
 
+import com.example.demo.dto.CompanyRequest;
 import com.example.demo.dto.CompanyResponse;
 import com.example.demo.entity.Company;
 import org.springframework.beans.BeanUtils;
@@ -29,5 +30,11 @@ public class CompanyMapper {
 
     public List<CompanyResponse> toResponse(List<Company> companies){
         return companies.stream().map(this::toResponse).toList();
+    }
+
+    public Company toRequest(CompanyRequest companyRequest){
+        Company company = new Company();
+        BeanUtils.copyProperties(companyRequest, company);
+        return company;
     }
 }

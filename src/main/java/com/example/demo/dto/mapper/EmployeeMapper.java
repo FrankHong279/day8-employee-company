@@ -22,6 +22,9 @@ public class EmployeeMapper {
     }
 
     public List<EmployeeResponse> toResponse(List<Employee> employees){
+        if (employees == null) {
+            return null;
+        }
         return employees.stream().map(this::toResponse).toList();
     }
 
