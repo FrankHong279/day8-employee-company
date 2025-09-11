@@ -36,7 +36,7 @@ public class CompanyController {
 
     @GetMapping("/{id}")
     @ResponseStatus(HttpStatus.OK)
-    public Company getCompanyById(@PathVariable int id) {
+    public CompanyResponse getCompanyById(@PathVariable int id) {
         return companyService.getCompanyById(id);
     }
 

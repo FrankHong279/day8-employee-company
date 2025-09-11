@@ -49,12 +49,12 @@ public class CompanyService {
         return companyMapper.toResponse(companyRepository.save(updatedCompany));
     }
 
-    public Company getCompanyById(int id) {
+    public CompanyResponse getCompanyById(int id) {
         Optional<Company> company = companyRepository.findById(id);
         if (company.isEmpty()) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Company not found with id: " + id);
         }
-        return company.orElse(null);
+        return companyMapper.toResponse(company.get());
     }
 
     public void deleteCompany(int id) {
