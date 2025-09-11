@@ -1,6 +1,8 @@
 package com.example.demo.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotNull;
 
 @Entity
 @Table
@@ -10,6 +12,7 @@ public class Employee {
     private Integer id;
     private String name;
     private Integer age;
+    @NotNull(message = "Gender cannot be null")
     private String gender;
     private Double salary;
     private boolean active;
