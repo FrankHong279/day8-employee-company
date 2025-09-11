@@ -35,7 +35,8 @@ public class CompanyController {
 
     @PutMapping("/{id}")
     @ResponseStatus(HttpStatus.OK)
-    public CompanyResponse updateCompany(@PathVariable int id, @RequestBody Company updatedCompany) {
+    public CompanyResponse updateCompany(@PathVariable int id, @RequestBody CompanyRequest companyRequest) {
+        Company updatedCompany = companyMapper.toRequest(companyRequest);
        return companyService.updateCompany(id, updatedCompany);
     }
 
